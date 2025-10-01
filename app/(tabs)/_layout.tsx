@@ -1,143 +1,122 @@
 import { Tabs } from "expo-router";
-import { Image, View } from "react-native";
+import { Image, ImageBackground, Text, View } from "react-native";
 import { images } from "@/aiassets/constants/images";
+import { icons } from "@/aiassets/constants/icons";
+
+type TabIconProps = {
+    focused: boolean;
+    icon: any;
+    label: string;
+};
+
+const TabIcon = ({ focused, icon, label }: TabIconProps) => {
+    if (focused) {
+        return (
+            <ImageBackground
+                source={images.highlight}
+                style={{
+                    width: 110,
+                    height: 50,
+                    flexDirection: "row",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    borderRadius: 25, // half of height for rounded pill shape
+                    overflow: "hidden",
+                    marginTop: 20,
+                }}
+            >
+                <Image
+                    source={icon}
+                    style={{ tintColor: "#151312", width: 24, height: 24 }}
+                />
+                <Text
+                    style={{
+                        color: "#000000",
+                        fontSize: 16,
+                        fontWeight: "600",
+                        marginLeft: 8,
+                    }}
+                >
+                    {label}
+                </Text>
+            </ImageBackground>
+        );
+    }
+
+    return (
+        <View className="size-full justify-center items-center mt-4 rounded-full">
+            <Image
+                source={icon}
+                style={{ tintColor: "#A8B5DB", width: 20, height: 20 }}
+            />
+        </View>
+    );
+};
 
 const _layout = () => {
     return (
         <Tabs
             screenOptions={{
-                tabBarStyle: {
-                    backgroundColor: '#1A1A1A',
-                    borderTopWidth: 0,
-                    height: 75,
-                    paddingBottom: 10,
-                    paddingTop: 8,
-                },
+                tabBarShowLabel: false,
                 tabBarItemStyle: {
-                    borderRadius: 10,
-                    marginHorizontal: 4,
+                    width: '100%',
+                    height: '100%',
+                    justifyContent: 'center',
+                    alignItems: 'center',
                 },
-                tabBarActiveTintColor: '#FFD700',
-                tabBarInactiveTintColor: '#888888',
-                tabBarLabelStyle: {
-                    fontSize: 12,
-                    fontWeight: '600',
-                    marginTop: 4,
-                },
+                tabBarStyle: {
+                    backgroundColor: '#0f0D23',
+                    borderRadius: 50,
+                    marginHorizontal: 20,
+                    marginBottom: 36,
+                    height: 52,
+                    position: 'absolute',
+                    overflow: 'hidden',
+                    borderWidth: 1,
+                    borderColor: '#0f0d23',
+                }
             }}
         >
-            {/* 🏠 Home Tab */}
             <Tabs.Screen
                 name="index"
                 options={{
-                    title: 'Home',
+                    title: "Home",
                     headerShown: false,
-                    tabBarIcon: ({ focused }: { focused: boolean }) => (
-                        <View style={{
-                            width: 50,
-                            height: 38,
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            borderRadius: 8,
-                            backgroundColor: focused ? '#333333' : 'transparent',
-                        }}>
-                            <Image
-                                source={images.home}
-                                resizeMode="contain"
-                                style={{
-                                    width: 24,
-                                    height: 24,
-                                    tintColor: focused ? '#FFD700' : '#555555',
-                                }}
-                            />
-                        </View>
+                    tabBarIcon: ({ focused, color, size }: { focused: boolean; color: string; size: number }) => (
+                        <TabIcon focused={focused} icon={icons.home} label="Home" />
                     ),
                 }}
             />
 
-            {/* 🔍 Search Tab */}
             <Tabs.Screen
                 name="search"
                 options={{
-                    title: 'Search',
+                    title: "Search",
                     headerShown: false,
-                    tabBarIcon: ({ focused }: { focused: boolean }) => (
-                        <View style={{
-                            width: 50,
-                            height: 38,
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            borderRadius: 8,
-                            backgroundColor: focused ? '#333333' : 'transparent',
-                        }}>
-                            <Image
-                                source={images.search}
-                                resizeMode="contain"
-                                style={{
-                                    width: 24,
-                                    height: 24,
-                                    tintColor: focused ? '#FFD700' : '#555555',
-                                }}
-                            />
-                        </View>
+                    tabBarIcon: ({ focused, color, size }: { focused: boolean; color: string; size: number }) => (
+                        <TabIcon focused={focused} icon={icons.search} label="Search" />
                     ),
                 }}
             />
 
-            {/* 💾 Saved Tab */}
             <Tabs.Screen
                 name="saved"
                 options={{
-                    title: 'Saved',
+                    title: "Saved",
                     headerShown: false,
-                    tabBarIcon: ({ focused }: { focused: boolean }) => (
-                        <View style={{
-                            width: 50,
-                            height: 38,
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            borderRadius: 8,
-                            backgroundColor: focused ? '#333333' : 'transparent',
-                        }}>
-                            <Image
-                                source={images.saved}
-                                resizeMode="contain"
-                                style={{
-                                    width: 24,
-                                    height: 24,
-                                    tintColor: focused ? '#FFD700' : '#555555',
-                                }}
-                            />
-                        </View>
+                    tabBarIcon: ({ focused, color, size }: { focused: boolean; color: string; size: number }) => (
+                        <TabIcon focused={focused} icon={icons.save} label="Saved" />
                     ),
                 }}
             />
 
-            {/* 👤 Profile Tab */}
             <Tabs.Screen
                 name="profile"
                 options={{
-                    title: 'Profile',
+                    title: "Profile",
                     headerShown: false,
-                    tabBarIcon: ({ focused }: { focused: boolean }) => (
-                        <View style={{
-                            width: 50,
-                            height: 38,
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            borderRadius: 8,
-                            backgroundColor: focused ? '#333333' : 'transparent',
-                        }}>
-                            <Image
-                                source={images.profile}
-                                resizeMode="contain"
-                                style={{
-                                    width: 24,
-                                    height: 24,
-                                    tintColor: focused ? '#FFD700' : '#555555',
-                                }}
-                            />
-                        </View>
+                    tabBarIcon: ({ focused, color, size }: { focused: boolean; color: string; size: number }) => (
+                        <TabIcon focused={focused} icon={icons.person} label="Profile" />
                     ),
                 }}
             />
